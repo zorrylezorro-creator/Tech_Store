@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Tu Tienda de Tecnología</title>
+    <style>
+        /* Reset y Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --dark-color: #1f2937;
+            --light-color: #f3f4f6;
+            --white: #ffffff;
+            --text-dark: #374151;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(30, 64, 175, 0.9)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231f2937" width="1200" height="600"/><circle fill="%232563eb" opacity="0.1" cx="200" cy="150" r="100"/><circle fill="%232563eb" opacity="0.1" cx="900" cy="400" r="150"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s 0.2s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Categorías */
+        .categories {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 3rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 250px;
+            background: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            transition: background 0.3s;
+        }
+
+        .category-card:hover .category-image {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .category-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .category-info h3 {
+            color: var(--dark-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-info p {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .category-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.7rem 1.5rem;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .category-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Productos Destacados */
+        .featured-products {
+            background-color: var(--light-color);
+            padding: 4rem 2rem;
+        }
+
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--white);
+        }
+
+        .product-details {
+            padding: 1.5rem;
+        }
+
+        .product-details h4 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .product-price {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .product-features li {
+            padding: 0.3rem 0;
+        }
+
+        .product-features li:before {
+            content: "✓ ";
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--secondary-color);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 0.8rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .category-grid,
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding: 4rem 1rem;
+            }
+
+            .categories,
+            .products-container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* Asistente Virtual */
+        .chat-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 1001;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+
+        .chat-button.active {
+            background: var(--accent-color);
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1001;
+            overflow: hidden;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .chat-header h3 {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .chat-status {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .chat-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: var(--light-color);
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-message.bot {
+            justify-content: flex-start;
+        }
+
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 75%;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            word-wrap: break-word;
+        }
+
+        .chat-message.bot .message-bubble {
+            background: var(--white);
+            color: var(--text-dark);
+            border-bottom-left-radius: 5px;
+        }
+
+        .chat-message.user .message-bubble {
+            background: var(--primary-color);
+            color: var(--white);
+            border-bottom-right-radius: 5px;
+        }
+
+        .quick-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .quick-option {
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .quick-option:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            background: var(--white);
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .chat-send {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .chat-send:hover {
+            background: var(--secondary-color);
+        }
+
+        .chat-send:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 0.8rem 1rem;
+            background: var(--white);
+            border-radius: 15px;
+            width: fit-content;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-window {
+                width: calc(100% - 20px);
+                right: 10px;
+                bottom: 90px;
+                height: 450px;
+            }
+
+            .chat-button {
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">⚡ TechStore</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#categorias">Categorías</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <h1>Bienvenido a TechStore</h1>
+        <p>Los mejores aparatos electrónicos al mejor precio</p>
+        <a href="#productos" class="cta-button">Ver Productos</a>
+    </section>
+
+    <!-- Categorías -->
+    <section class="categories" id="categorias">
+        <h2 class="section-title">Nuestras Categorías</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-image">📱</div>
+                <div class="category-info">
+                    <h3>Teléfonos Móviles</h3>
+                    <p>Los últimos modelos de smartphones con la mejor tecnología</p>
+                    <a href="#" class="category-button">Ver más</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-image">💻</div>
+                <div class="category-info">
+                    <h3>Laptops</h3>
+                    <p>Potentes computadoras portátiles para trabajo y entretenimiento</p>
+                    <a href="#" class="category-button">Ver más</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-image">🎧</div>
+                <div class="category-info">
+                    <h3>Audífonos</h3>
+                    <p>Sonido de alta calidad para tus momentos favoritos</p>
+                    <a href="#" class="category-button">Ver más</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-image">⌚</div>
+                <div class="category-info">
+                    <h3>Smartwatches</h3>
+                    <p>Tecnología wearable para tu estilo de vida activo</p>
+                    <a href="#" class="category-button">Ver más</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-image">📷</div>
+                <div class="category-info">
+                    <h3>Cámaras</h3>
+                    <p>Captura tus mejores momentos con calidad profesional</p>
+                    <a href="#" class="category-button">Ver más</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-image">🖥️</div>
+                <div class="category-info">
+                    <h3>Monitores</h3>
+                    <p>Pantallas de alta resolución para tu setup perfecto</p>
+                    <a href="#" class="category-button">Ver más</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section class="featured-products" id="productos">
+        <div class="products-container">
+            <h2 class="section-title">Productos Destacados</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">📱</div>
+                    <div class="product-details">
+                        <h4>Smartphone Pro Max</h4>
+                        <p class="product-price">$999.99</p>
+                        <ul class="product-features">
+                            <li>Pantalla OLED 6.7"</li>
+                            <li>Cámara triple 48MP</li>
+                            <li>128GB almacenamiento</li>
+                            <li>5G incluido</li>
+                        </ul>
+                        <a href="#" class="category-button">Comprar ahora</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">💻</div>
+                    <div class="product-details">
+                        <h4>Laptop UltraBook</h4>
+                        <p class="product-price">$1,299.99</p>
+                        <ul class="product-features">
+                            <li>Intel Core i7</li>
+                            <li>16GB RAM</li>
+                            <li>512GB SSD</li>
+                            <li>Pantalla 15.6" Full HD</li>
+                        </ul>
+                        <a href="#" class="category-button">Comprar ahora</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🎧</div>
+                    <div class="product-details">
+                        <h4>Audífonos Wireless Pro</h4>
+                        <p class="product-price">$299.99</p>
+                        <ul class="product-features">
+                            <li>Cancelación de ruido</li>
+                            <li>30hrs batería</li>
+                            <li>Bluetooth 5.0</li>
+                            <li>Audio Hi-Res</li>
+                        </ul>
+                        <a href="#" class="category-button">Comprar ahora</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">⌚</div>
+                    <div class="product-details">
+                        <h4>SmartWatch Elite</h4>
+                        <p class="product-price">$399.99</p>
+                        <ul class="product-features">
+                            <li>Monitor cardíaco</li>
+                            <li>GPS integrado</li>
+                            <li>Resistente al agua</li>
+                            <li>7 días de batería</li>
+                        </ul>
+                        <a href="#" class="category-button">Comprar ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre Nosotros</h3>
+                <p>TechStore es tu tienda de confianza para los mejores aparatos electrónicos. Ofrecemos productos de calidad con garantía y el mejor servicio al cliente.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Atención al Cliente</h3>
+                <ul>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                    <li><a href="#">Envíos</a></li>
+                    <li><a href="#">Devoluciones</a></li>
+                    <li><a href="#">Garantías</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📧 info@techstore.com</p>
+                <p>📞 +52 55 1234 5678</p>
+                <p>📍 Ciudad de México, México</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 TechStore. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Asistente Virtual -->
+    <button class="chat-button" id="chatButton" onclick="toggleChat()">🤖</button>
+    
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <div class="chat-avatar">🤖</div>
+                <div>
+                    <h3>Asistente Virtual</h3>
+                    <div class="chat-status">En línea</div>
+                </div>
+            </div>
+            <button class="chat-close" onclick="toggleChat()">✕</button>
+        </div>
+        
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot">
+                <div class="message-bubble">
+                    ¡Hola! 👋 Soy tu asistente virtual de TechStore. ¿En qué puedo ayudarte hoy?
+                    <div class="quick-options">
+                        <button class="quick-option" onclick="sendQuickMessage('Ver teléfonos')">📱 Teléfonos</button>
+                        <button class="quick-option" onclick="sendQuickMessage('Ver laptops')">💻 Laptops</button>
+                        <button class="quick-option" onclick="sendQuickMessage('Ofertas')">🏷️ Ofertas</button>
+                        <button class="quick-option" onclick="sendQuickMessage('Envíos')">📦 Envíos</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <input 
+                    type="text" 
+                    class="chat-input" 
+                    id="chatInput" 
+                    placeholder="Escribe tu mensaje..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="chat-send" id="sendButton" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Asistente Virtual
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            const chatButton = document.getElementById('chatButton');
+            chatWindow.classList.toggle('active');
+            chatButton.classList.toggle('active');
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Simular respuesta del bot
+            setTimeout(() => {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    respondToMessage(message);
+                }, 1500);
+            }, 500);
+        }
+
+        function sendQuickMessage(message) {
+            addMessage(message, 'user');
+            setTimeout(() => {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    respondToMessage(message);
+                }, 1500);
+            }, 500);
+        }
+
+        function addMessage(text, sender) {
+            const chatBody = document.getElementById('chatBody');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'message-bubble';
+            bubbleDiv.textContent = text;
+            
+            messageDiv.appendChild(bubbleDiv);
+            chatBody.appendChild(messageDiv);
+            
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const chatBody = document.getElementById('chatBody');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'chat-message bot';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="typing-indicator active">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            `;
+            chatBody.appendChild(typingDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function respondToMessage(message) {
+            const lowerMessage = message.toLowerCase();
+            let response = '';
+            
+            if (lowerMessage.includes('teléfono') || lowerMessage.includes('móvil') || lowerMessage.includes('celular')) {
+                response = '📱 Tenemos una gran variedad de teléfonos móviles. Nuestro modelo destacado es el Smartphone Pro Max con pantalla OLED 6.7" y cámara triple de 48MP por $999.99. ¿Te gustaría ver más opciones?';
+            } else if (lowerMessage.includes('laptop') || lowerMessage.includes('computadora') || lowerMessage.includes('portátil')) {
+                response = '💻 Nuestras laptops son perfectas para trabajo y entretenimiento. Te recomiendo la Laptop UltraBook con Intel Core i7, 16GB RAM y 512GB SSD por $1,299.99. ¿Necesitas especificaciones específicas?';
+            } else if (lowerMessage.includes('audífono') || lowerMessage.includes('auricular')) {
+                response = '🎧 Los Audífonos Wireless Pro son ideales, con cancelación de ruido y 30 horas de batería por solo $299.99. ¿Buscas algo para deporte o uso diario?';
+            } else if (lowerMessage.includes('smartwatch') || lowerMessage.includes('reloj')) {
+                response = '⌚ El SmartWatch Elite incluye monitor cardíaco, GPS integrado y es resistente al agua. Tiene 7 días de batería por $399.99. ¿Practicas algún deporte en particular?';
+            } else if (lowerMessage.includes('precio') || lowerMessage.includes('costo') || lowerMessage.includes('cuánto')) {
+                response = '💰 Nuestros precios son muy competitivos. Los smartphones desde $999, laptops desde $1,299, audífonos desde $299 y smartwatches desde $399. ¿Te interesa algún producto en particular?';
+            } else if (lowerMessage.includes('envío') || lowerMessage.includes('entrega')) {
+                response = '📦 Ofrecemos envío gratis en compras mayores a $500. La entrega tarda de 2-5 días hábiles. También tenemos envío express disponible. ¿A qué ciudad enviaríamos?';
+            } else if (lowerMessage.includes('oferta') || lowerMessage.includes('descuento') || lowerMessage.includes('promoción')) {
+                response = '🏷️ ¡Tenemos ofertas especiales! Esta semana 15% de descuento en audífonos y 10% en smartwatches. ¿Te gustaría que te envíe más detalles por correo?';
+            } else if (lowerMessage.includes('garantía')) {
+                response = '✅ Todos nuestros productos incluyen garantía oficial del fabricante. Teléfonos y laptops 1 año, accesorios 6 meses. También ofrecemos garantía extendida. ¿Necesitas más información?';
+            } else if (lowerMessage.includes('horario') || lowerMessage.includes('abierto')) {
+                response = '🕐 Atendemos de lunes a viernes de 9:00 AM a 8:00 PM y sábados de 10:00 AM a 6:00 PM. Nuestro chat está disponible 24/7. ¿En qué más puedo ayudarte?';
+            } else if (lowerMessage.includes('gracias')) {
+                response = '😊 ¡De nada! Es un placer ayudarte. Si tienes más preguntas, estaré aquí para ti. ¡Que tengas un excelente día!';
+            } else if (lowerMessage.includes('hola') || lowerMessage.includes('buenos')) {
+                response = '👋 ¡Hola! Bienvenido a TechStore. Estoy aquí para ayudarte con cualquier duda sobre nuestros productos. ¿Qué te interesa saber?';
+            } else {
+                response = 'Entiendo tu pregunta. Te recomiendo explorar nuestras categorías o puedo conectarte con un asesor humano para ayudarte mejor. ¿Qué prefieres? 😊';
+            }
+            
+            addMessage(response, 'bot');
+        }
+
+        // Notificación sutil al cargar la página
+        setTimeout(() => {
+            const chatButton = document.getElementById('chatButton');
+            chatButton.style.animation = 'pulse 2s infinite';
+        }, 3000);
+    </script>
+
+    <style>
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+    </style>
+</body>
+</html>
